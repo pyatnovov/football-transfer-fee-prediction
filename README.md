@@ -3,6 +3,36 @@
 
 Stručný popis fázy čistenia a prípravy pôvodných dát z datasetu **Football Data from Transfermarkt** (Kaggle) pre následný Feature Engineering a trénovanie ML modelov na predikciu prestupovej sumy futbalistov.
 
+## Структура проєкту
+
+| Блокнот | Логічна частина | Основний результат |
+| :--- | :--- | :--- |
+| `00_download.ipynb` | Завантаження джерела даних | Завантаження Kaggle dataset |
+| `01_data_preperation.ipynb` | Очищення та підготовка даних | П’ять таблиць `data/data_cleaned/` |
+| `02_data_eda.ipynb` | Exploratory Data Analysis | Розподіли, пропуски, кореляції та часові тренди |
+| `03_feature_engineering.ipynb` | Feature Engineering | `data/processed/model_dataset.csv` |
+| `04_modelling.ipynb` | Моделювання | Ridge, XGBoost, метрики та SHAP |
+
+Рекомендований порядок запуску блокнотів:
+
+```text
+00_download -> 01_data_preperation -> 02_data_eda ->
+03_feature_engineering -> 04_modelling
+```
+
+## Основні кроки EDA
+
+1. Перевірити розміри таблиць і пропущені значення.
+2. Побудувати розподіл цільової змінної `transfer_fee`.
+3. Порівняти кількість і медіанну ціну трансферів за роками.
+4. Візуалізувати зв’язок `market_value_in_eur` і `transfer_fee`.
+5. Дослідити розподіл віку гравців у момент трансферу.
+6. Порівняти суму трансферу за позиціями гравців.
+7. Перевірити частоту трансферів за лігами клубів-покупців.
+8. Побудувати розподіли матчевої статистики.
+9. Оцінити кореляції числових ознак.
+10. Перевірити розподіли і пропуски характеристик клубів.
+
 ## Prehľad výsledkov
 
 | Tabuľka | Pôvodné dáta (riadky × stĺpce) | Po čistení | Výstupný súbor |
